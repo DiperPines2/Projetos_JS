@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="palavra">palavra</label>
+    <input id="palavra" type="text" placeholder="Digite sua palavra">
+    <button id="submit">ok</button>
+
+    <p>sua palavra criptografada: </p><br>
+
+    <span id="criptografia">null</span>
+
+</body>
+
+<script>
+    let submitButton = document.getElementById("submit")
+    let inputPalavra = document.getElementById("palavra")
+    let palavraCriptografada = document.getElementById("criptografia")
+    
+    alfabeto = [
+            "a", "b", "c", "d", "e", 
+            "f", "g", "h", "i", 
+            "j", "k", "l", "m", "n",
+            "o", "p", "q", "r",
+            "s", "t", "u", "v", "w",
+            "x", "y", "z" 
+        ]
+    
+    function retornaLetraePosicao() {
+        let resultado = ""
+
+        //palavra
+        for (let i = 0; i < inputPalavra.value.length; i++) {
+            const element = inputPalavra.value[i];
+
+            //alfabeto
+            for (let j = 0; j < alfabeto.length; j++) {
+                let letra = alfabeto[j];
+                let posicao = j
+
+                if(element == letra) {
+                    resultado += posicao
+                    console.log(posicao)
+                }
+            }
+        }
+
+        palavraCriptografada.innerHTML = resultado
+    }
+
+    
+
+    submitButton.addEventListener("click", () => {
+        console.log("clicou")
+        retornaLetraePosicao()
+    })
+    
+
+
+
+
+    
+
+</script>
+
+</html>

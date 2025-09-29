@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <h1>time1</h1>
+            <h3 id="pontosTime1">0</h3>
+            <button id="acrescentar1">acrescentar</button>
+            <button id="resetar1">resetar</button>
+            <button id="decrementar1">decrementar</button>
+        </div>
+        <div>
+            <h1>time2</h1>
+            <h3 id="pontosTime2">0</h3>
+            <button id="acrescentar2">acrescentar</button>
+            <button id="resetar2">resetar</button>
+            <button id="decrementar2">decrementar</button>
+        </div>
+    </div>
+
+    <script>
+        function controleTime1() {
+            let pontosTime1 = document.getElementById("pontosTime1")
+            let acrescentar1 = document.getElementById("acrescentar1")
+            let resetar1 = document.getElementById("resetar1")
+            let decrementar1= document.getElementById("decrementar1") 
+            let time1 = 0
+
+            acrescentar1.addEventListener("click", () => {
+                time1++
+                pontosTime1.innerHTML = time1
+            })
+
+            decrementar1.addEventListener("click", () => {
+                time1--
+                pontosTime1.innerHTML = time1
+            })
+
+            resetar1.addEventListener("click", () => {
+                time1 = 0
+                pontosTime1.innerHTML = time1
+            })
+        }
+        
+        function controleTime2() {
+            let pontosTime2 = document.getElementById("pontosTime2")
+            let acrescentar2 = document.getElementById("acrescentar2")
+            let resetar2 = document.getElementById("resetar2")
+            let decrementar2= document.getElementById("decrementar2") 
+            let time2 = 0
+
+            acrescentar2.addEventListener("click", () => {
+                time2++
+                pontosTime2.innerHTML = time2
+            })
+
+            decrementar2.addEventListener("click", () => {
+                time2--
+                pontosTime2.innerHTML = time2
+            })
+
+            resetar2.addEventListener("click", () => {
+                time2 = 0
+                pontosTime2.innerHTML = time2
+            })
+        }
+
+        controleTime1()
+        controleTime2()
+
+
+        
+
+
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTADOR</title>
+</head>
+<body>
+    <h1 id="">Contador</h1>
+    <h3 id="contador">0</h3>
+
+    <button id="start">Começar</button>
+    <button id="restart">restart</button>
+    <button id="stop">Parar</button>
+
+    <script>
+        let stop = document.getElementById("stop")
+        let start = document.getElementById("start")
+        let restart = document.getElementById("restart")
+        let timer = document.getElementById("contador")
+        let contador = 0
+            
+        restart.addEventListener("click", () => {
+                window.location.reload();
+            })
+
+        start.addEventListener("click", () => {
+
+                stop.addEventListener("click", () => {
+                clearInterval(intervalo)
+            })
+
+            let intervalo = setInterval(() => {
+            contador++
+            timer.innerHTML = contador
+            console.log(contador)
+
+            if (contador === 10) {
+                clearInterval(intervalo) // para aqui
+            }
+            }, 1000
+        )
+        })
+
+
+    </script>
+</body>
+</html>
