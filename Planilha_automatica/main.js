@@ -31,7 +31,8 @@
     //TEMPLATE
     const template = document.getElementById("template")
 
-
+    const labelTam = document.querySelectorAll(".tam")
+    const inputQtd = document.querySelectorAll(".qtd")
 
 
     function trocaTamanho() {
@@ -158,46 +159,48 @@
             
             template.appendChild(espec)
 
-
             //INFOS
 
             const recebePed = document.getElementById("recebePed")
             const recebeNf = document.getElementById("recebeNF")
-
-            const recebeNome = document.querySelector(".recebeNome")
-            const recebeCor = document.querySelector(".recebeCor")
-            const recebeRef = document.querySelector(".recebeRef")
-            const recebeTam = document.querySelector(".recebeTam")
-
+            
             //RECEBE AS INFOS
 
             recebePed.innerText = inputPedido.value
             recebeNf.innerText = inputNF.value
             
-            // pegar o valor de cada input label
-            // pegar o valor de cada input class
+            const listaQtd = []
+            const listaTam = []
 
-            //usar querySelector para pegar os valores 
+            inputQtd.forEach((element, i) => {
+                if (element.value.trim() !== "") {
+                    listaQtd.push(element.value)
 
-            const tamanho = document.querySelector(".tam")
-            const qtdTam = document.querySelector(".qtd")
+                    
+                    labelTam.forEach((element2, ilabel) => {
+                        if(i === ilabel){
+                            listaTam.push(element2.textContent)
+                    }
+                    })
+                }
 
-            let listaTamanhos = []
-            let tamanhoEQuantidade = tamanho.value + "--" + qtdTam.value
-            listaTamanhos.push(tamanhoEQuantidade)
-            recebeTam.innerText = listaTamanhos
-            
-            // recebeTamanho recebe listaTamanhos
-            // pega id do tamanho label e input
-            // concatena (tamanho + "--" + qtdtam)
-            // coloca na listaTamanhos
-            
-            
-            
+                // o index do inputQtd tem que ser igual
+                // ao index da listaTam pra adicionar a label
+            })
+
+        let resultado = []
+
+        for (let i = 0; i < listaQtd.length; i++) {
+            resultado.push(listaQtd[i] + "--" + (listaTam[i]))
+        }
+
+        espec.querySelector(".recebeTam").innerText = resultado.join(", ")
         })
     }
+    
+
 
 document.addEventListener("DOMContentLoaded", () => {
-    enviaInfo()
+    enviaInfo() 
     trocaTamanho()
 })
